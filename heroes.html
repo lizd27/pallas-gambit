@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Довідник героїв Pallas’ Gambit: міфологічні персонажі, які стоять на шаховій дошці.">
   <title>Герої | Pallas’ Gambit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@400;500;600&family=Philosopher:ital@1&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a href="#main">Перейти до основного вмісту</a>
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
   <header>
     <p><a href="index.html">Pallas’ Gambit</a></p>
     <p>Кожна партія варта міфу</p>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="burger"><span class="burger-icon" aria-hidden="true"></span>Меню</label>
     <nav aria-label="Головне меню">
       <ul>
         <li><a href="index.html">Головна</a></li>
@@ -27,60 +34,78 @@
     <h1>Герої на дошці</h1>
     <p>У Pallas’ Gambit кожна шахова фігура має свого міфологічного персонажа. Нижче коротко про кожного з них і про його роль у грі.</p>
 
-    <section aria-labelledby="main-pieces">
+    <section class="cards" aria-labelledby="main-pieces">
       <h2 id="main-pieces">Головні фігури</h2>
       <article>
+        <img class="hero-figure" src="images/heroes/zeus.svg" alt="Зевс у короні з блискавкою в руці" width="696" height="1308" loading="lazy">
         <h3>Зевс</h3>
-        <img src="images/pieces/piece-king.svg" alt="Силует фігури: король (Зевс)" width="64" height="64" loading="lazy">
         <p><strong>Король.</strong> Володар богів і людей. Живе на горі Олімп. Його влада безперечна, але втрата короля завершує партію.</p>
       </article>
       <article>
+        <img class="hero-figure" src="images/heroes/athena.svg" alt="Афіна в шоломі зі списом і щитом із головою Медузи" width="734" height="1315" loading="lazy">
         <h3>Афіна</h3>
-        <img src="images/pieces/piece-queen.svg" alt="Силует фігури: ферзь (Афіна)" width="64" height="64" loading="lazy">
         <p><strong>Ферзь.</strong> Богиня мудрості й справедливої війни, народжена з голови Зевса в обладунку. Перемагає розрахунком, тому веде найсильнішу фігуру на дошці.</p>
       </article>
       <article>
+        <img class="hero-figure" src="images/heroes/atlas.svg" alt="Атлант із піднятими руками, що тримає небесне склепіння" width="977" height="1309" loading="lazy">
         <h3>Атлант</h3>
-        <img src="images/pieces/piece-rook.svg" alt="Силует фігури: тура (Атлант)" width="64" height="64" loading="lazy">
         <p><strong>Тура.</strong> Титан, якого Зевс покарав тримати небесне склепіння. Тура так само стоїть міцно й контролює лінії дошки.</p>
       </article>
       <article>
+        <img class="hero-figure" src="images/heroes/apollo.svg" alt="Аполлон із лавровим вінком, лірою та сонячним промінням навколо голови" width="841" height="1311" loading="lazy">
         <h3>Аполлон</h3>
-        <img src="images/pieces/piece-bishop.svg" alt="Силует фігури: слон (Аполлон)" width="64" height="64" loading="lazy">
         <p><strong>Слон.</strong> Бог світла, мистецтв і стрільби з лука. Слон, як його стріла, летить по діагоналі.</p>
       </article>
       <article>
+        <img class="hero-figure" src="images/heroes/pegasus.svg" alt="Пегас: крилатий кінь на постаменті з меандром" width="973" height="1378" loading="lazy">
         <h3>Пегас</h3>
-        <img src="images/pieces/piece-knight.svg" alt="Силует фігури: кінь (Пегас)" width="64" height="64" loading="lazy">
         <p><strong>Кінь.</strong> Крилатий кінь, народжений із крові Медузи Горгони. Єдина фігура, яка перестрибує інші.</p>
       </article>
     </section>
 
-    <section aria-labelledby="pawns">
+    <section class="cards" aria-labelledby="pawns">
       <h2 id="pawns">Пішаки: герої Давньої Греції</h2>
+      <p>Вісім пішаків — вісім героїв. Кожен із них починає шлях на другій горизонталі й мріє дійти до кінця дошки, щоб перетворитися на ферзя.</p>
       <article>
-        <h3>Вісім героїв, вісім пішаків</h3>
-        <img src="images/pieces/piece-pawn.svg" alt="Силует фігури: пішак" width="64" height="64" loading="lazy">
-        <p>Вісім пішаків — вісім героїв. Кожен із них починає шлях на другій горизонталі й мріє дійти до кінця дошки, щоб перетворитися на ферзя.</p>
+        <img class="hero-figure" src="images/heroes/heracles.svg" alt="Геракл зі шкурою лева на плечах і булавою" width="802" height="1271" loading="lazy">
+        <h3>Геракл</h3>
+        <p><strong>Пішак.</strong> Найсильніший із героїв, виконав дванадцять подвигів.</p>
       </article>
-      <dl>
-        <dt>Геракл</dt>
-        <dd>Найсильніший із героїв, виконав дванадцять подвигів.</dd>
-        <dt>Персей</dt>
-        <dd>Переміг Медузу Горгону й врятував Андромеду.</dd>
-        <dt>Ахілл</dt>
-        <dd>Найкращий воїн Троянської війни, відомий вразливою п’ятою.</dd>
-        <dt>Одіссей</dt>
-        <dd>Хитромудрий цар Ітаки, автор ідеї дерев’яного коня.</dd>
-        <dt>Тесей</dt>
-        <dd>Афінський герой, що переміг Мінотавра в Лабіринті.</dd>
-        <dt>Ясон</dt>
-        <dd>Привіз Золоте руно на кораблі «Арго».</dd>
-        <dt>Діомед</dt>
-        <dd>Один із найвідважніших героїв Троянської війни.</dd>
-        <dt>Орфей</dt>
-        <dd>Співак і музикант, який спустився в царство мертвих по Еврідіку.</dd>
-      </dl>
+      <article>
+        <img class="hero-figure" src="images/heroes/perseus.svg" alt="Персей у шоломі з крильцями та з вигнутим мечем" width="739" height="1310" loading="lazy">
+        <h3>Персей</h3>
+        <p><strong>Пішак.</strong> Переміг Медузу Горгону й врятував Андромеду.</p>
+      </article>
+      <article>
+        <img class="hero-figure" src="images/heroes/achilles.svg" alt="Ахілл у шоломі з гребенем, зі списом і круглим щитом" width="736" height="1309" loading="lazy">
+        <h3>Ахілл</h3>
+        <p><strong>Пішак.</strong> Найкращий воїн Троянської війни, відомий вразливою п’ятою.</p>
+      </article>
+      <article>
+        <img class="hero-figure" src="images/heroes/odysseus.svg" alt="Одіссей у шапці з луком за спиною" width="691" height="1310" loading="lazy">
+        <h3>Одіссей</h3>
+        <p><strong>Пішак.</strong> Хитромудрий цар Ітаки, автор ідеї дерев’яного коня.</p>
+      </article>
+      <article>
+        <img class="hero-figure" src="images/heroes/theseus.svg" alt="Тесей із мечем і щитом із візерунком лабіринту" width="830" height="1124" loading="lazy">
+        <h3>Тесей</h3>
+        <p><strong>Пішак.</strong> Афінський герой, що переміг Мінотавра в Лабіринті.</p>
+      </article>
+      <article>
+        <img class="hero-figure" src="images/heroes/jason.svg" alt="Ясон із мечем і золотим руном барана на плечі" width="840" height="1172" loading="lazy">
+        <h3>Ясон</h3>
+        <p><strong>Пішак.</strong> Привіз Золоте руно на кораблі «Арго».</p>
+      </article>
+      <article>
+        <img class="hero-figure" src="images/heroes/diomedes.svg" alt="Діомед у шоломі зі списом і щитом" width="773" height="1311" loading="lazy">
+        <h3>Діомед</h3>
+        <p><strong>Пішак.</strong> Один із найвідважніших героїв Троянської війни.</p>
+      </article>
+      <article>
+        <img class="hero-figure" src="images/heroes/orpheus.svg" alt="Орфей із лавровим вінком і лірою" width="812" height="1166" loading="lazy">
+        <h3>Орфей</h3>
+        <p><strong>Пішак.</strong> Співак і музикант, який спустився в царство мертвих по Еврідіку.</p>
+      </article>
     </section>
 
     <section aria-labelledby="summary">

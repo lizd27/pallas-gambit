@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Перший подвиг Геракла: міф про Немейського лева та шахова задача на мат в один хід.">
   <title>Подвиг 1. Немейський лев | Pallas’ Gambit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@400;500;600&family=Philosopher:ital@1&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a href="#main">Перейти до основного вмісту</a>
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
   <header>
     <p><a href="index.html">Pallas’ Gambit</a></p>
     <p>Кожна партія варта міфу</p>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="burger"><span class="burger-icon" aria-hidden="true"></span>Меню</label>
     <nav aria-label="Головне меню">
       <ul>
         <li><a href="index.html">Головна</a></li>
@@ -35,54 +42,75 @@
     <article>
       <h1>Подвиг 1. Немейський лев</h1>
 
-      <section aria-labelledby="myth">
-        <h2 id="myth">Міф</h2>
-        <p>У долині міста Немея оселився лев, якого не брала жодна зброя: стріли відскакували від його шкури. Цар Еврісфей наказав Гераклові вбити звіра. Герой зрозумів, що зброя тут марна, і переміг лева власними руками, задушивши його. Згодом він зробив із шкури лева плащ, який носив усе життя.</p>
-        <p>Урок цього подвигу простий: якщо сила не допомагає, потрібен розрахунок. Саме так і працюють шахи.</p>
-      </section>
+      <div class="game-layout">
+        <div class="game-main">
+          <section aria-labelledby="task">
+            <h2 id="task">Завдання</h2>
+            <p>Білі починають і ставлять мат в один хід.</p>
+            <figure>
+              <table class="board">
+              <thead><tr><td></td><th scope="col">a</th><th scope="col">b</th><th scope="col">c</th><th scope="col">d</th><th scope="col">e</th><th scope="col">f</th><th scope="col">g</th><th scope="col">h</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">8</th><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="b" title="чорний король">♚</span></td><td></td></tr>
+                <tr><th scope="row">7</th><td></td><td></td><td></td><td></td><td></td><td><span class="b" title="чорний пішак">♟︎</span></td><td><span class="b" title="чорний пішак">♟︎</span></td><td><span class="b" title="чорний пішак">♟︎</span></td></tr>
+                <tr><th scope="row">6</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">5</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">4</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">3</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">2</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">1</th><td><span class="w" title="біла тура">♜</span></td><td></td><td></td><td></td><td></td><td></td><td><span class="w" title="білий король">♚</span></td><td></td></tr>
+              </tbody>
+            </table>
+              <figcaption>Задача: білі починають і ставлять мат в один хід. Білі: король g1, тура a1. Чорні: король g8, пішаки f7, g7, h7.</figcaption>
+            </figure>
+            <form action="level.html" method="get" class="inline-form">
+              <p>
+                <label for="move">Ваш хід (наприклад, Ra5)</label><br>
+                <input
+                  type="text"
+                  id="move"
+                  name="move"
+                  required
+                  minlength="2"
+                  maxlength="7"
+                  pattern="(O-O(-O)?|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](=[QRBN])?[+#]?)"
+                  placeholder="Ra5"
+                  autocomplete="off"
+                  aria-describedby="level-move-error"
+                >
+                <button type="submit">Перевірити хід</button>
+                <span class="field-error" id="level-move-error" role="alert">
+                  Введіть хід у шаховій нотації (наприклад: Ra8 або Ra8#).
+                </span>
+              </p>
+            </form>
+            <details>
+              <summary>Показати підказку</summary>
+              <p>Чорний король замкнений власними пішаками. Куди можна поставити туру, щоб вона била весь останній ряд?</p>
+            </details>
+          </section>
+        </div>
 
-      <section aria-labelledby="task">
-        <h2 id="task">Завдання</h2>
-        <p>Білі починають і ставлять мат в один хід.</p>
-        <figure>
-          <table>
-          <thead><tr><td></td><th scope="col">a</th><th scope="col">b</th><th scope="col">c</th><th scope="col">d</th><th scope="col">e</th><th scope="col">f</th><th scope="col">g</th><th scope="col">h</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">8</th><td></td><td></td><td></td><td></td><td></td><td></td><td><span title="чорний король">♚</span></td><td></td></tr>
-            <tr><th scope="row">7</th><td></td><td></td><td></td><td></td><td></td><td><span title="чорний пішак">♟</span></td><td><span title="чорний пішак">♟</span></td><td><span title="чорний пішак">♟</span></td></tr>
-            <tr><th scope="row">6</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><th scope="row">5</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><th scope="row">4</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><th scope="row">3</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><th scope="row">2</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            <tr><th scope="row">1</th><td><span title="біла тура">♖</span></td><td></td><td></td><td></td><td></td><td></td><td><span title="білий король">♔</span></td><td></td></tr>
-          </tbody>
-        </table>
-          <figcaption>Задача: білі починають і ставлять мат в один хід. Білі: король g1, тура a1. Чорні: король g8, пішаки f7, g7, h7.</figcaption>
-        </figure>
-        <form action="level.html" method="get">
-          <p>
-            <label for="move">Ваш хід (наприклад, Ra5)</label><br>
-            <input type="text" id="move" name="move" required maxlength="7" autocomplete="off">
-            <button type="submit">Перевірити хід</button>
-          </p>
-        </form>
-        <details>
-          <summary>Показати підказку</summary>
-          <p>Чорний король замкнений власними пішаками. Куди можна поставити туру, щоб вона била весь останній ряд?</p>
-        </details>
-      </section>
+        <div class="game-side">
+          <section aria-labelledby="myth">
+            <h2 id="myth">Міф</h2>
+            <p>У долині міста Немея оселився лев, якого не брала жодна зброя: стріли відскакували від його шкури. Цар Еврісфей наказав Гераклові вбити звіра. Герой зрозумів, що зброя тут марна, і переміг лева власними руками, задушивши його. Згодом він зробив із шкури лева плащ, який носив усе життя.</p>
+            <p>Урок цього подвигу простий: якщо сила не допомагає, потрібен розрахунок. Саме так і працюють шахи.</p>
+          </section>
 
-      <section aria-labelledby="result">
-        <h2 id="result">Результат</h2>
-        <p>Після правильного ходу тут з’явиться повідомлення про успіх і відкриється подвиг 2 «Лернейська гідра».</p>
-      </section>
+          <section aria-labelledby="result">
+            <h2 id="result">Результат</h2>
+            <p>Після правильного ходу тут з’явиться повідомлення про успіх і відкриється подвиг 2 «Лернейська гідра».</p>
+          </section>
+
+          <aside aria-labelledby="hero-ref">
+            <h2 id="hero-ref">Довідка про героя: Геракл</h2>
+            <img class="hero-thumb" src="images/heroes/heracles.svg" alt="Геракл зі шкурою лева та булавою" width="802" height="1271" loading="lazy">
+            <p>Найсильніший із героїв Давньої Греції, син Зевса й смертної жінки Алкмени. У грі пішаки носять його ім’я: як і Геракл, вони рухаються вперед крок за кроком і можуть стати кимось більшим.</p>
+          </aside>
+        </div>
+      </div>
     </article>
-
-    <aside aria-labelledby="hero-ref">
-      <h2 id="hero-ref">Довідка про героя: Геракл</h2>
-      <p>Найсильніший із героїв Давньої Греції, син Зевса й смертної жінки Алкмени. У грі пішаки носять його ім’я: як і Геракл, вони рухаються вперед крок за кроком і можуть стати кимось більшим.</p>
-    </aside>
 
     <nav aria-label="Перехід між подвигами">
       <p><a href="learn.html">До списку подвигів</a></p>

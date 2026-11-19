@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Створіть шахову партію: оберіть суперника, колір фігур і час, а потім надішліть посилання другові.">
   <title>Створити партію | Pallas’ Gambit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@400;500;600&family=Philosopher:ital@1&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a href="#main">Перейти до основного вмісту</a>
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
   <header>
     <p><a href="index.html">Pallas’ Gambit</a></p>
     <p>Кожна партія варта міфу</p>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="burger"><span class="burger-icon" aria-hidden="true"></span>Меню</label>
     <nav aria-label="Головне меню">
       <ul>
         <li><a href="index.html">Головна</a></li>
@@ -27,12 +34,25 @@
     <h1>Нова партія</h1>
     <p>Заповніть форму, щоб розпочати гру. Усі поля, крім імені, мають значення за замовчуванням.</p>
 
-    <form action="game.html" method="get">
+    <form class="form-grid" action="game.html" method="get">
       <fieldset>
         <legend>Про вас</legend>
         <p>
           <label for="nick">Ваше ім’я в грі (необов’язково)</label><br>
-          <input type="text" id="nick" name="nick" maxlength="20" placeholder="Гість" autocomplete="nickname">
+          <input
+            type="text"
+            id="nick"
+            name="nick"
+            minlength="2"
+            maxlength="20"
+            pattern="[A-Za-zА-Яа-яІіЇїЄєҐґ0-9_\-\s]+"
+            placeholder="Гість"
+            autocomplete="nickname"
+            aria-describedby="nick-error"
+          >
+          <span class="field-error" id="nick-error" role="alert">
+            Ім’я має містити від 2 до 20 символів (літери, цифри, пробіл, «_» або «-»).
+          </span>
         </p>
       </fieldset>
 

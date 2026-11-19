@@ -1,0 +1,102 @@
+/* ===== Адаптивний дизайн (mobile / tablet / desktop) ===== */
+
+/* Планшет і більше: від 48rem (768px) */
+@media (min-width: 48rem) {
+  main { padding: 2.5rem 2rem 4rem; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; align-items: start; }
+  .form-grid > p:last-of-type, .form-grid > button { grid-column: 1 / -1; }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title logo"
+      "desc  logo"
+      "cta   logo";
+    gap: .5rem 2rem;
+    align-items: center;
+  }
+  .hero-grid h1 { grid-area: title; margin-top: 0; }
+  .hero-grid picture { grid-area: logo; justify-self: center; }
+  .hero-grid picture img { margin: 0; }
+  .hero-grid > p:first-of-type { grid-area: desc; }
+  .hero-grid .hero-actions { grid-area: cta; margin-bottom: 0; }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: .5rem 1.5rem;
+    align-items: baseline;
+  }
+  dt {
+    margin-top: 0;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  dd {
+    margin-bottom: 0;
+  }
+}
+
+/* Настільний комп’ютер: від 60rem (960px) */
+@media (min-width: 60rem) {
+  .game-layout { display: grid; grid-template-columns: minmax(0, 32rem) minmax(0, 1fr); gap: 0 2.5rem; align-items: start; }
+  .game-side section:first-child h2 { margin-top: 0; }
+}
+
+/* Широкі екрани: від 80rem (1280px) */
+@media (min-width: 80rem) {
+  :root { --max-width: 72rem; }
+  body { font-size: 1.0625rem; }
+}
+
+/* Планшети та телефони: до 70rem (1120px), меню-бургер */
+@media (max-width: 70rem) {
+  header { gap: .25rem 1rem; padding: .75rem 1rem; }
+
+  .burger {
+    display: inline-flex; align-items: center; gap: .75rem;
+    margin-left: auto; min-height: 2.75rem; padding: 0 1rem;
+    border: 2px solid var(--color-gold); border-radius: var(--radius);
+    color: var(--color-gold); font-weight: 600; cursor: pointer;
+  }
+  .burger:hover { background: rgba(201, 162, 39, .15); }
+  .menu-toggle { display: block; position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .menu-toggle:focus-visible + .burger { outline: 3px solid #E3C766; outline-offset: 2px; }
+
+  .menu-toggle:checked + .burger .burger-icon { background: transparent; }
+  .menu-toggle:checked + .burger .burger-icon::before { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle:checked + .burger .burger-icon::after { transform: translateY(-7px) rotate(-45deg); }
+
+  header nav { display: none; width: 100%; margin-left: 0; }
+  .menu-toggle:checked ~ nav { display: block; }
+  header nav ul { flex-direction: column; gap: 0; margin-top: .5rem; border-top: 1px solid rgba(201, 162, 39, .5); }
+  header nav a { display: block; padding: .85rem .5rem; border-bottom: 1px solid rgba(233, 228, 214, .15); }
+  header nav a:hover, header nav a[aria-current="page"] { background: rgba(201, 162, 39, .12); border-bottom-color: rgba(233, 228, 214, .15); }
+  header nav a[aria-current="page"] { border-left: 3px solid var(--color-gold); }
+}
+
+/* Телефони: до 40rem (640px) */
+@media (max-width: 40rem) {
+  header p:nth-child(2) { display: none; }
+  header nav { margin-left: 0; }
+  h1 { font-size: 1.9rem; }
+  h2 { font-size: 1.45rem; }
+  main { padding: 1.25rem 1rem 2rem; }
+  th, td { padding: .4rem .45rem; font-size: .85rem; overflow-wrap: anywhere; }
+}
+
+/* Малі телефони: до 30rem (480px) */
+@media (max-width: 30rem) {
+  header p:first-child { font-size: 1.4rem; }
+  .burger { padding: 0 .75rem; }
+  button, .btn { width: 100%; margin-right: 0; text-align: center; min-height: 2.75rem; }
+  input[type="text"], select { width: 100%; }
+  fieldset { padding: .5rem .9rem 1rem; }
+  footer { padding: 1.5rem 1rem; }
+}
+
+/* Зменшення анімації */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

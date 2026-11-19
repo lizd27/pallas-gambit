@@ -1,0 +1,219 @@
+/* ===== Компоненти інтерфейсу ===== */
+
+/* Картки */
+section > article {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border); border-left: 4px solid var(--color-gold);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem; margin-bottom: 1rem;
+}
+section > article h3 { margin-top: 0; }
+section > article img { display: block; margin-bottom: .75rem; }
+
+/* Темні блоки: довідки, девіз */
+aside {
+  background: var(--color-ceramic); color: var(--color-on-dark);
+  border-left: 4px solid var(--color-gold); border-radius: var(--radius);
+  padding: 1.25rem 1.5rem; margin-bottom: 2rem;
+}
+aside h2, aside h3 { color: var(--color-gold); margin-top: 0; }
+aside p:last-child { margin-bottom: 0; }
+aside a { color: var(--color-gold); }
+aside a:hover { color: #E3C766; }
+
+blockquote { margin: 0; padding-left: 1rem; border-left: 3px solid var(--color-gold); font: italic 1.3rem/1.5 var(--font-accent); }
+blockquote p { margin: 0; }
+
+picture, picture img { display: block; }
+picture img { border-radius: var(--radius); margin: 1rem 0; }
+
+/* Розкривні блоки та прогрес */
+details { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: .75rem 1rem; margin-bottom: .75rem; }
+summary { cursor: pointer; font-weight: 600; }
+details[open] summary { margin-bottom: .5rem; }
+details p:last-child { margin-bottom: 0; }
+
+progress {
+  width: 100%;
+  max-width: 30rem;
+  height: 1rem;
+  accent-color: var(--color-gold);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface-alt);
+  overflow: hidden;
+}
+progress::-webkit-progress-bar { background-color: var(--color-surface-alt); }
+progress::-webkit-progress-value { background-color: var(--color-gold); }
+progress::-moz-progress-bar { background-color: var(--color-gold); }
+
+/* Кнопки */
+button, .btn {
+  display: inline-block;
+  font: inherit; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer;
+  background: var(--color-gold); color: var(--color-ceramic);
+  border: 2px solid var(--color-gold); border-radius: var(--radius);
+  padding: .6rem 1.25rem; margin: 0 .25rem .5rem 0;
+  transition: background-color .2s ease, border-color .2s ease, transform .1s ease;
+}
+button:hover, .btn:hover {
+  background: var(--color-gold-dark);
+  border-color: var(--color-gold-dark);
+  color: var(--color-ceramic);
+}
+button:active:not(:disabled), .btn:active {
+  transform: translateY(1px);
+}
+.btn-secondary, button[type="reset"] {
+  background: transparent;
+  border-color: var(--color-gold-dark);
+}
+.btn-secondary:hover, button[type="reset"]:hover {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+/* Панель кнопок керування партією */
+section[aria-labelledby="actions"] > p:first-of-type {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+section[aria-labelledby="actions"] button {
+  flex: 1 1 11rem;
+  margin: 0;
+}
+
+/* Форми та валідація */
+form { margin-bottom: 2rem; }
+fieldset {
+  background: var(--color-surface);
+  border: 1px solid var(--color-aegean);
+  border-radius: var(--radius);
+  padding: .75rem 1.25rem 1rem;
+  margin: 0 0 1.25rem;
+}
+legend {
+  font: 1.25rem var(--font-heading);
+  padding: 0 .5rem;
+  color: var(--color-ceramic);
+}
+label { font-weight: 500; }
+
+input[type="text"], select {
+  font: inherit; color: var(--color-ceramic); background: #fff;
+  border: 1.5px solid var(--color-aegean); border-radius: var(--radius);
+  padding: .55rem .75rem; margin-top: .25rem; max-width: 100%;
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+fieldset input[type="text"],
+fieldset select,
+#settings select {
+  width: 100%;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231C1C21' d='M1.41.59 6 5.17 10.59.59 12 2 6 8 0 2z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .75rem center;
+  background-size: .75rem;
+}
+
+input[type="text"]:hover, select:hover {
+  border-color: var(--color-ceramic);
+}
+
+input[type="text"]:focus, select:focus {
+  outline: none;
+  border-color: var(--color-gold-dark);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, .25);
+}
+
+input[type="radio"], input[type="checkbox"] {
+  accent-color: var(--color-gold-dark);
+  width: 1.1rem; height: 1.1rem;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+input[readonly] {
+  background: var(--color-surface-alt);
+  border-color: var(--color-border);
+  color: var(--color-muted);
+}
+
+input::placeholder { color: var(--color-muted); opacity: .8; }
+
+input:user-invalid,
+select:user-invalid {
+  border-color: var(--color-terracotta);
+  background-color: #FDF7F6;
+}
+
+input:user-invalid:focus,
+select:user-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(166, 61, 47, .2);
+}
+
+input[required]:user-valid,
+input[pattern]:not(:placeholder-shown):user-valid {
+  border-color: var(--color-olive);
+}
+
+.field-error {
+  display: none;
+  margin-top: .4rem;
+  padding: .35rem .65rem;
+  font-size: .875rem;
+  line-height: 1.35;
+  color: var(--color-terracotta);
+  background: rgba(166, 61, 47, .08);
+  border-left: 3px solid var(--color-terracotta);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+input:user-invalid ~ .field-error,
+select:user-invalid ~ .field-error {
+  display: block;
+}
+
+p:has(:user-invalid) > label {
+  color: var(--color-terracotta);
+}
+
+/* Таблиці */
+table { width: 100%; border-collapse: collapse; margin: 0 0 1.5rem; }
+caption { font: 1.2rem var(--font-heading); text-align: left; padding-bottom: .5rem; }
+th, td { border: 1px solid var(--color-border); padding: .6rem .75rem; text-align: left; }
+thead th { background: var(--color-ceramic); color: var(--color-marble); font-weight: 600; }
+tbody th { background: var(--color-surface-alt); font-weight: 600; }
+tbody tr:nth-child(even) td { background: var(--color-surface); }
+
+/* Шахова дошка */
+figure { margin: 0 0 1.5rem; }
+figcaption { font-size: .9rem; color: var(--color-muted); margin-top: .5rem; }
+table.board { width: 100%; max-width: 30rem; table-layout: fixed; border: 3px solid var(--color-gold); margin: 0; }
+table.board th { background: none; color: var(--color-muted); border: 0; padding: .2rem; font-size: .8rem; text-align: center; }
+table.board td { border: 0; padding: 0; height: clamp(2.2rem, 10.5vw, 3.5rem); text-align: center; vertical-align: middle; font: clamp(1.4rem, 6.5vw, 2.3rem)/1 "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+table.board tbody td, table.board tbody tr:nth-child(even) td { background: var(--board-dark); }
+table.board tbody tr:nth-child(odd) td:nth-child(even),
+table.board tbody tr:nth-child(even) td:nth-child(odd) { background: var(--board-light); }
+.board .w { color: var(--color-marble); text-shadow: 0 0 1px var(--color-ceramic), 0 0 2px var(--color-ceramic), 0 0 2px var(--color-ceramic); }
+.board .b { color: var(--color-ceramic); text-shadow: 0 0 1px var(--color-gold), 0 0 2px var(--color-gold); }
+
+/* Зображення героїв */
+.hero-figure {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 4;
+  object-fit: contain; background: var(--color-gold);
+  border-radius: var(--radius); margin-bottom: .75rem;
+}
+.cards > p { grid-column: 1 / -1; margin: 0; }
+.hero-thumb {
+  float: right; width: 6.5rem; height: auto;
+  margin: 0 0 .75rem 1rem; border: 2px solid var(--color-gold); border-radius: var(--radius);
+}
+aside::after { content: ""; display: table; clear: both; }

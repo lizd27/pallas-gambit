@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Серія «12 подвигів Геракла»: шахові задачі, міфи та відкриття нових довідок.">
   <title>Навчання | Pallas’ Gambit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@400;500;600&family=Philosopher:ital@1&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a href="#main">Перейти до основного вмісту</a>
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
   <header>
     <p><a href="index.html">Pallas’ Gambit</a></p>
     <p>Кожна партія варта міфу</p>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="burger"><span class="burger-icon" aria-hidden="true"></span>Меню</label>
     <nav aria-label="Головне меню">
       <ul>
         <li><a href="index.html">Головна</a></li>
@@ -43,7 +50,7 @@
       </ol>
     </section>
 
-    <section aria-labelledby="list">
+    <section class="cards" aria-labelledby="list">
       <h2 id="list">Подвиги</h2>
       <article>
         <h3>Подвиг 1. <a href="level.html">Немейський лев</a></h3>

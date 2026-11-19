@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Pallas’ Gambit: онлайн-шахи у світі давньогрецької міфології. Гра за посиланням, навчання через сюжет, довідник героїв.">
   <title>Головна | Pallas’ Gambit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@400;500;600&family=Philosopher:ital@1&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a href="#main">Перейти до основного вмісту</a>
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
   <header>
     <p><a href="index.html">Pallas’ Gambit</a></p>
     <p>Кожна партія варта міфу</p>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="burger"><span class="burger-icon" aria-hidden="true"></span>Меню</label>
     <nav aria-label="Головне меню">
       <ul>
         <li><a href="index.html" aria-current="page">Головна</a></li>
@@ -24,17 +31,18 @@
     </nav>
   </header>
   <main id="main">
-    <section aria-labelledby="hero">
+    <section class="hero-grid" aria-labelledby="hero">
       <h1 id="hero">Pallas’ Gambit: кожна партія варта міфу</h1>
       <picture>
         <source srcset="images/logo/logo-full.webp" type="image/webp">
         <img src="images/logo/logo-full.png" alt="Логотип Pallas’ Gambit: сова з шаховими фігурами в оці" width="240" height="240">
       </picture>
       <p>Онлайн-шахи, у яких фігури стають героями давньогрецьких міфів. Грайте з друзями за посиланням, проходьте подвиги Геракла й дізнавайтеся, хто стоїть на вашій дошці.</p>
-      <p><a href="create-game.html">Грати зараз</a> | <a href="learn.html">Почати подвиги</a></p>
+      <p class="hero-actions"><a class="btn" href="create-game.html">Грати зараз</a> <a class="btn btn-secondary" href="learn.html">Почати подвиги</a></p>
     </section>
+    
 
-    <section aria-labelledby="features">
+    <section class="cards" aria-labelledby="features">
       <h2 id="features">Що тут можна робити</h2>
       <article>
         <h3>Грати з другом за посиланням</h3>

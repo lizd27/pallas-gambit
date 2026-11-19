@@ -1,0 +1,34 @@
+/* Змінні брендбуку Pallas’ Gambit */
+:root {
+  /* Основні кольори */
+  --color-marble: #F5F2EA;      /* фон сторінок */
+  --color-ceramic: #1C1C21;     /* текст, шапка, темні блоки */
+  --color-gold: #C9A227;        /* фірмовий акцент */
+  --color-gold-dark: #A8861C;   /* наведення на золоті елементи */
+
+  /* Додаткові кольори */
+  --color-aegean: #5B7C99;      /* синьо-сірий: рамки форм */
+  --color-terracotta: #A63D2F;  /* помилки */
+  --color-olive: #6B7B3A;       /* успіх */
+  --color-link: #2F5D8A;        /* посилання */
+
+  /* Шахова дошка */
+  --board-light: #E8E0CC;
+  --board-dark: #4A5A6A;
+
+  /* Похідні відтінки */
+  --color-surface: #FBF9F4;     /* картки */
+  --color-surface-alt: #EFEADF; /* заголовки рядків таблиць */
+  --color-border: #DCD3BD;
+  --color-muted: #5E5B52;       /* другорядний текст */
+  --color-on-dark: #E9E4D6;     /* текст на темному фоні */
+
+  /* Шрифти */
+  --font-heading: "Forum", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, Arial, sans-serif;
+  --font-accent: "Philosopher", Georgia, serif;
+
+  /* Розміри */
+  --radius: 6px;
+  --max-width: 60rem;
+}

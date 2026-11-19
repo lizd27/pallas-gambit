@@ -1,0 +1,61 @@
+/* ===== Базові стилі та типографіка ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--color-marble);
+  color: var(--color-ceramic);
+  font: 1rem/1.65 var(--font-body);
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+img { max-width: 100%; height: auto; }
+
+/* Заголовки */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 1.5rem 0 .75rem;
+}
+h1 { font-size: 2.5rem; padding-bottom: .4rem; border-bottom: 3px solid var(--color-gold); }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.3rem; }
+main > :first-child { margin-top: 0; }
+
+/* Абзаци, списки, визначення */
+p { margin: 0 0 1rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.5rem; }
+li { margin-bottom: .35rem; }
+li::marker { color: var(--color-gold-dark); }
+small { color: inherit; opacity: .85; }
+address { font-style: normal; }
+strong { font-weight: 600; }
+
+dt { font-family: var(--font-heading); font-size: 1.2rem; margin-top: 1rem; }
+dd { margin: 0 0 .5rem; padding-bottom: .5rem; border-bottom: 1px solid var(--color-border); }
+
+/* Посилання та фокус */
+a { color: var(--color-link); text-underline-offset: .2em; }
+a:hover { color: var(--color-gold-dark); }
+:focus-visible { outline: 3px solid var(--color-gold-dark); outline-offset: 2px; }
+
+.skip-link { position: absolute; left: -999px; top: 0; }
+.skip-link:focus {
+  left: 1rem; top: 1rem; z-index: 10;
+  background: var(--color-gold); color: var(--color-ceramic);
+  padding: .5rem 1rem; border-radius: var(--radius);
+}
