@@ -13,7 +13,7 @@ header nav { margin-left: auto; }
 nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
 nav li { margin: 0; }
 header nav a { color: var(--color-on-dark); text-decoration: none; padding: .4rem 0; border-bottom: 2px solid transparent; }
-header nav a:hover { color: var(--color-gold); border-bottom-color: var(--color-gold); }
+header nav a.nav-hover { color: var(--color-gold); border-bottom-color: var(--color-gold); }
 header nav a[aria-current="page"] { color: var(--color-gold); border-bottom-color: var(--color-gold); }
 
 /* Бургер-меню (базовий стан на десктопі) */
@@ -36,7 +36,8 @@ section { margin-bottom: 2.5rem; }
 
 /* Підвал */
 footer {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem 2rem;
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   background: var(--color-ceramic); color: var(--color-on-dark);
   border-top: 3px solid var(--color-gold); padding: 2rem 1.5rem;
 }

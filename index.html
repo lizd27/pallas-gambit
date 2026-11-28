@@ -71,6 +71,11 @@
         <li>Грайте й читайте міфологічні довідки про фігури під час гри.</li>
         <li>Перегляньте свій прогрес на сторінці <a href="progress.html">«Мій прогрес»</a>.</li>
       </ol>
+      <button type="button" class="more-btn" data-accordion aria-expanded="false" aria-controls="more-tips">Показати більше</button>
+      <div class="more-content" id="more-tips" hidden>
+        <p>Для швидкої гри оберіть 3 або 5 хвилин, а для вдумливої 10 або 30. Якщо ви новачок, почніть із бота рівня «Початківець» і проходьте подвиги Геракла по черзі.</p>
+        <p>Після кожної партії читайте міфологічну довідку про фігуру, що зробила останній хід: так ви запам’ятаєте героїв і правила їхніх ходів.</p>
+      </div>
     </section>
 
     <section aria-labelledby="pieces">
@@ -112,6 +117,26 @@
       </details>
     </section>
 
+    <section aria-labelledby="feedback">
+      <h2 id="feedback">Зворотний зв’язок</h2>
+      <p>Є запитання чи пропозиція? Напишіть нам.</p>
+      <form action="index.html" method="get">
+        <p>
+          <label for="fb-name">Ім’я</label><br>
+          <input type="text" id="fb-name" name="name" placeholder="Ваше ім’я" autocomplete="name">
+        </p>
+        <p>
+          <label for="fb-email">Електронна пошта</label><br>
+          <input type="email" id="fb-email" name="email" placeholder="name@example.com" autocomplete="email">
+        </p>
+        <p>
+          <label for="fb-msg">Повідомлення</label><br>
+          <textarea id="fb-msg" name="message" rows="5" placeholder="Ваше повідомлення"></textarea>
+        </p>
+        <p><button type="submit">Надіслати</button> <button type="reset">Очистити</button></p>
+      </form>
+    </section>
+
     <aside aria-label="Девіз платформи">
       <blockquote><p>Розум сильніший за силу.</p></blockquote>
     </aside>
@@ -136,5 +161,6 @@
     </section>
     <p><small>© 2026 Pallas’ Gambit. Навчальний проєкт.</small></p>
   </footer>
+  <script src="./js/main.js"></script>
 </body>
 </html>
